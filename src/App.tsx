@@ -5,7 +5,7 @@ import RollButton from "./components/RollButton"
 import Confetti from './components/Confetti'
 import AriaContent from './components/AriaContent'
 
-type Die = {
+export type Die = {
   id: number
   value: number
   isFixed: boolean
