@@ -1,21 +1,12 @@
 import type { JSX } from "react"
-import type { Die } from "../App"
+import type { DieType } from "../App"
 
 type DieProps = {
-  die: Die
-  setDice: (callback: (prevDice: Die[]) => Die[]) => void
+  die: DieType
+  toggleFixed: (dieId: number) => void
 }
 
-export default function Die({ die, setDice }: DieProps): JSX.Element {
-
-  function toggleFixed(dieId: number) {
-
-    setDice(prevDice => prevDice.map(die => (
-      die.id === dieId ? {...die, isFixed: !die.isFixed} : die
-    )))
-    
-  }
-
+export default function Die({ die, toggleFixed }: DieProps): JSX.Element {
   return (
         <button 
           onClick={(): void => toggleFixed(die.id)} 

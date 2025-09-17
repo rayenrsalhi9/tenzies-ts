@@ -5,7 +5,7 @@ import RollButton from "./components/RollButton"
 import Confetti from './components/Confetti'
 import AriaContent from './components/AriaContent'
 
-export type Die = {
+export type DieType = {
   id: number
   value: number
   isFixed: boolean
@@ -13,12 +13,12 @@ export type Die = {
 
 export default function App() {
 
-  const [dice, setDice] = useState<Die[]>(() => generateAllNewDice())
+  const [dice, setDice] = useState<DieType[]>(() => generateAllNewDice())
   const btnRef = useRef<HTMLDivElement>(null!)
 
-  function generateAllNewDice(): Die[] {
+  function generateAllNewDice(): DieType[] {
 
-    const diceArr: Die[] = []
+    const diceArr: DieType[] = []
 
     for (let i = 0; i < 10; i++) {
       diceArr[i] = {
@@ -32,8 +32,16 @@ export default function App() {
 
   }
 
+  function toggleFixed(dieId: number): void {
+
+    setDice(prevDice => prevDice.map(die => (
+      die.id === dieId ? {...die, isFixed: !die.isFixed} : die
+    )))
+    
+  }
+
   const isGameWon: boolean = dice.every(
-    (die: Die): boolean => die.isFixed && die.value === dice[0].value
+    (die: DieType): boolean => die.isFixed && die.value === dice[0].value
   )
 
   useEffect(() => {
@@ -43,7 +51,7 @@ export default function App() {
   return (
     <div className="container">  
         <Header />
-        <Numbers dice={dice} setDice={setDice} />
+        <Numbers dice={dice} toggleFixed={toggleFixed} />
         
         <RollButton 
           action={generateAllNewDice} 
