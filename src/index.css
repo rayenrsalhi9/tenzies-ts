@@ -1,0 +1,145 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap');
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: 'Manrope', sans-serif;
+}
+
+body {
+    background-color: #0B2434;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+}
+
+.container {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: clamp(1.5em, 5vw, 3em);
+    background-color: #F5F5F5;
+    border-radius: 12px;
+}
+
+@media(max-width: 576px) {
+    .container {
+        border-radius: 0;
+        padding: 1em;
+    }
+}
+
+/* start of header */
+header {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+header h1 {
+    color: #2B283A;
+    font-size: clamp(2rem, 4vw, 2.5rem);
+    margin-bottom: 0.5rem;
+}
+
+header p {
+    color: #4A4E74;
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    margin: 0 auto;
+    max-width: 600px;
+    line-height: 1.4;
+}
+
+/* numbers grid design */
+.numbers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(60px, 1fr));
+    gap: clamp(1em, 3vw, 2em);
+    padding: clamp(1em, 3vw, 2em) 0;
+}
+
+.numbers-grid button {
+    display: inline-block;
+    aspect-ratio: 1;
+    border: none;
+    border-radius: clamp(4px, 1vw, 6px);
+    background: white;
+    color: #2B283A;
+    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.4);
+    font-size: clamp(1.5rem, 5vw, 2.5rem);
+    font-weight: 700;
+    cursor: pointer;
+    transition: .6s ease;
+}
+
+.numbers-grid button.fixed {
+    background-color: #59E391;
+    opacity: .8;
+}
+
+.numbers-grid button:not(.fixed):hover {
+    background-color: rgb(237, 237, 237);
+    transform: scale(1.05);
+}
+
+@media(max-width: 768px) {
+    .numbers-grid {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 1em;
+    }
+}
+
+@media(max-width: 480px) {
+    .numbers-grid {
+        gap: 0.75em;
+    }
+    
+    .numbers-grid button {
+        font-size: 1.75rem;
+    }
+}
+
+/* button design */
+button.roll-btn {
+    background-color: #5035FF;
+    color: white;
+    display: block;
+    padding: clamp(0.5em, 2vw, 0.75em) clamp(1.5em, 4vw, 2.5em);
+    margin: 1rem auto 0;
+    border: none;
+    border-radius: clamp(4px, 1vw, 6px);
+    font-size: clamp(1.25rem, 3vw, 1.5rem);
+    font-weight: 600;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+button.roll-btn:hover {
+    background-color: #3a1cfd;
+    transform: translateY(-2px);
+}
+
+button.roll-btn:active {
+    transform: translateY(0);
+}
+
+@media(max-width: 576px) {
+    button.roll-btn {
+        width: 100%;
+    }
+}
+
+/* screen reader design */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
