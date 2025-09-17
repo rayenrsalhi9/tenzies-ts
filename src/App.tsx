@@ -4,7 +4,7 @@ import Die from "./components/Die"
 import RollButton from "./components/RollButton"
 import ReactConfetti from 'react-confetti'
 
-type DieType = {
+type Die = {
   id: number
   value: number
   isFixed: boolean
@@ -12,12 +12,12 @@ type DieType = {
 
 export default function App() {
 
-  const [dice, setDice] = useState<DieType[]>(() => generateAllNewDice())
+  const [dice, setDice] = useState<Die[]>(() => generateAllNewDice())
   const btnRef = useRef(null)
 
-  function generateAllNewDice() {
+  function generateAllNewDice(): Die[] {
 
-    const diceArr = Array(10).fill(null)
+    const diceArr: Die[] = []
 
     for (let i = 0; i < 10; i++) {
       diceArr[i] = {
@@ -28,9 +28,12 @@ export default function App() {
     }
 
     return diceArr
+    
   }
 
-  const isGameWon = dice.every(el => el.isFixed && el.value === dice[0].value)
+  const isGameWon: boolean = dice.every(
+    (die: Die): boolean => die.isFixed && die.value === dice[0].value
+  )
 
   useEffect(() => {
     if(isGameWon) btnRef.current.focus()
