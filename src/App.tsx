@@ -14,7 +14,7 @@ type Die = {
 export default function App() {
 
   const [dice, setDice] = useState<Die[]>(() => generateAllNewDice())
-  const btnRef = useRef(null)
+  const btnRef = useRef<HTMLDivElement>(null!)
 
   function generateAllNewDice(): Die[] {
 
