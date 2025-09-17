@@ -4,14 +4,20 @@ import Die from "./components/Die"
 import RollButton from "./components/RollButton"
 import ReactConfetti from 'react-confetti'
 
+type DieType = {
+  id: number
+  value: number
+  isFixed: boolean
+}
+
 export default function App() {
 
-  const [dice, setDice] = useState(() => generateAllNewDice())
+  const [dice, setDice] = useState<DieType[]>(() => generateAllNewDice())
   const btnRef = useRef(null)
 
   function generateAllNewDice() {
 
-    let diceArr = []
+    const diceArr = Array(10).fill(null)
 
     for (let i = 0; i < 10; i++) {
       diceArr[i] = {
