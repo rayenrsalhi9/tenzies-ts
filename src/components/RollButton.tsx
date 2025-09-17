@@ -1,15 +1,16 @@
-export default function RollButton({ action, setDice, isGameWon, ref }) {
+import type { JSX, Ref } from "react"
 
-  function handleClick() {
-    const newDice = action()
-    
-    isGameWon ?
-    setDice(newDice) :
-    setDice(prev => prev.map((el, index) => el.isFixed ? el : newDice[index]))
-  }
+type RollButtonProps = {
+  btnRef: Ref<HTMLButtonElement> | null
+  isGameWon: boolean
+  handleButtonClick: () => void
+}
 
+export default function RollButton(
+  { btnRef, isGameWon, handleButtonClick }: RollButtonProps
+): JSX.Element {
   return (
-    <button className="roll-btn" onClick={handleClick} ref={ref}>
+    <button className="roll-btn" onClick={handleButtonClick} ref={btnRef}>
         { isGameWon ? 'New Game' : 'Roll'}
     </button>
   )

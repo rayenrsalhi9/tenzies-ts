@@ -14,7 +14,7 @@ export type DieType = {
 export default function App() {
 
   const [dice, setDice] = useState<DieType[]>(() => generateAllNewDice())
-  const btnRef = useRef<HTMLDivElement>(null!)
+  const btnRef = useRef<HTMLButtonElement>(null)
 
   function generateAllNewDice(): DieType[] {
 
@@ -40,12 +40,21 @@ export default function App() {
     
   }
 
+  function handleButtonClick() {
+    const newDice = generateAllNewDice()
+    if (isGameWon) {
+      setDice(generateAllNewDice)
+    } else {
+      setDice(prev => prev.map((el, index) => el.isFixed ? el : newDice[index]))
+    }
+  }
+
   const isGameWon: boolean = dice.every(
     (die: DieType): boolean => die.isFixed && die.value === dice[0].value
   )
 
   useEffect(() => {
-    if(isGameWon) btnRef.current.focus()
+    if(isGameWon && btnRef.current) btnRef.current.focus()
   }, [isGameWon])
     
   return (
@@ -54,10 +63,9 @@ export default function App() {
         <Numbers dice={dice} toggleFixed={toggleFixed} />
         
         <RollButton 
-          action={generateAllNewDice} 
-          setDice={setDice} 
+          handleButtonClick={handleButtonClick} 
           isGameWon={isGameWon} 
-          ref={btnRef}
+          btnRef={btnRef}
         />
         
         <Confetti isGameWon={isGameWon} />
