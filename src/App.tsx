@@ -1,8 +1,9 @@
 import { useState, useEffect, useRef } from 'react'
 import Header from "./components/Header"
-import Die from "./components/Die"
+import Numbers from './components/Numbers'
 import RollButton from "./components/RollButton"
-import ReactConfetti from 'react-confetti'
+import Confetti from './components/Confetti'
+import AriaContent from './components/AriaContent'
 
 type Die = {
   id: number
@@ -28,7 +29,7 @@ export default function App() {
     }
 
     return diceArr
-    
+
   }
 
   const isGameWon: boolean = dice.every(
@@ -40,15 +41,9 @@ export default function App() {
   }, [isGameWon])
     
   return (
-    <div className="container">
-        
+    <div className="container">  
         <Header />
-
-        <section className="numbers-grid">
-          {
-            dice.map(el => <Die key={el.id} die={el} setDice={setDice} />)
-          }
-        </section>
+        <Numbers dice={dice} setDice={setDice} />
         
         <RollButton 
           action={generateAllNewDice} 
@@ -56,17 +51,9 @@ export default function App() {
           isGameWon={isGameWon} 
           ref={btnRef}
         />
-
-        { isGameWon ? <ReactConfetti /> : null }
         
-        <div aria-live='polite' className='sr-only'>
-          {
-            isGameWon ? 
-            <p>Congratulations! You won! Press "New Game" to start again.</p> :
-            null
-          }
-        </div>
-
+        <Confetti isGameWon={isGameWon} />
+        <AriaContent isGameWon={isGameWon} />
     </div>
   )
 }
